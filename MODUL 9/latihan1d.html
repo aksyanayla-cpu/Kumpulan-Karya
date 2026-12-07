@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Storage</title>
+</head>
+<body>
+<center>
+    <h1>Selamat Datang, Member!</h1>
+    <button onclick="gantiNama(event)">Masukkan Nama</button>
+    <button onclick="hapusNama()">Hapus Nama</button>
+    <!-- TAMBAHAN: tombol lihat daftar -->
+    <button onclick="toggleDaftar()">Lihat Daftar Nama</button>
+    <p id="pesanStatus"></p>
+
+    <!-- TAMBAHAN: area daftar nama (awalnya tersembunyi) -->
+    <div id="areaDaftar" style="display:none;">
+        <h3>Daftar Nama Tersimpan</h3>
+        <ul id="daftar" style="list-style:none; padding:0;"></ul>
+    </div>
+</center>
+
+<script type="text/javascript">
+    const namaMember = document.querySelector('h1');
+    const pesanStatus = document.getElementById('pesanStatus');
+    const areaDaftar = document.getElementById('areaDaftar');
+    const daftar = document.getElementById('daftar');
+
+    // TAMBAHAN: ambil & simpan array daftar nama di localStorage
+    function ambilDaftar() {
+        return JSON.parse(localStorage.getItem('daftarNama')) || [];
+    }
+
+    function simpanDaftar(arr) {
+        localStorage.setItem('daftarNama', JSON.stringify(arr));
+    }
+
+    // Tampilkan nama aktif + status
+    function muatNama() {
+        const namaTersimpan = localStorage.getItem('nama');
+        if (namaTersimpan) {
+            namaMember.textContent = 'Halo ' + namaTersimpan + '!';
+            pesanStatus.textContent = 'Nama "' + namaTersimpan + '" tersimpan di localStorage.';
+        } else {
+            namaMember.textContent = 'Selamat Datang, Member!';
+            pesanStatus.textContent = 'Belum ada nama aktif.';
+        }
+    }
+
+    // TAMBAHAN: tampilkan isi daftar nama
+    function tampilkanDaftar() {
+        const arr = ambilDaftar();
+        daftar.innerHTML = '';
+
+        if (arr.length === 0) {
+            daftar.innerHTML = '<li>Belum ada nama yang tersimpan.</li>';
+            return;
+        }
+
+        arr.forEach(function (nama, i) {
+            const li = document.createElement('li');
+            li.textContent = (i + 1) + '. ' + nama + ' ';
+
+            // tombol hapus per nama
+            const btn = document.createElement('button');
+            btn.textContent = 'x';
+            btn.onclick = function () { hapusDariDaftar(nama); };
+            li.appendChild(btn);
+
+            daftar.appendChild(li);
+        });
+    }
+
+    // TAMBAHAN: buka/tutup daftar
+    function toggleDaftar() {
+        if (areaDaftar.style.display === 'none') {
+            tampilkanDaftar();
+            areaDaftar.style.display = 'block';
+        } else {
+            areaDaftar.style.display = 'none';
+        }
+    }
+
+    // TAMBAHAN: hapus satu nama dari daftar
+    function hapusDariDaftar(nama) {
+        simpanDaftar(ambilDaftar().filter(function (n) { return n !== nama; }));
+        if (localStorage.getItem('nama') === nama) {
+            localStorage.removeItem('nama');
+        }
+        muatNama();
+        tampilkanDaftar();
+    }
+
+    // Dijalankan setiap halaman dibuka
+    muatNama();
+
+    function gantiNama(e) {
+        let nama = prompt('Masukkan nama Anda:');
+        if (nama && nama.trim() !== "") {
+            nama = nama.trim();
+            localStorage.setItem('nama', nama);
+
+            // TAMBAHAN: masukkan ke daftar jika belum ada
+            const arr = ambilDaftar();
+            if (!arr.includes(nama)) {
+                arr.push(nama);
+                simpanDaftar(arr);
+            }
+
+            muatNama();
+            if (areaDaftar.style.display !== 'none') tampilkanDaftar();
+        } else {
+            alert('Nama tidak boleh kosong!');
+        }
+        e.preventDefault();
+    }
+
+    // Hapus nama aktif (sekaligus dari daftar)
+    function hapusNama() {
+        const namaSekarang = localStorage.getItem('nama');
+        if (namaSekarang) {
+            hapusDariDaftar(namaSekarang);
+        }
+    }
+</script>
+</body>
+</html>

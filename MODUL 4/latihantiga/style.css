@@ -1,0 +1,206 @@
+:root{
+    --pink: rgb(210, 0, 115);
+    --pink-light: rgb(255, 144, 205);
+    --shadow: 0 0 10px rgba(0,0,0,.25);
+}
+
+#wrap{
+    width: 1000px;
+    margin: 0 auto;
+    background: white;
+    font-family: 'Baloo 2', sans-serif;
+}
+
+#header{
+    float: right;
+    width: 730px;
+    height: 230px;
+    background: url(header.jpg) center / cover;
+    border-bottom-right-radius: 50px;
+    box-shadow: var(--shadow);
+}
+
+#judul{
+    font-size: 60px;
+    font-weight: bold;
+    text-align: right;
+    padding: 70px 40px 0 0;
+}
+
+#judul a{
+    color: var(--pink);
+    text-decoration: none;
+}
+
+#judul a:hover{
+    color: var(--pink-light);
+}
+
+.desc{
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--pink);
+    text-align: right;
+    padding-right: 40px;
+}
+
+#menu ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--pink);
+    box-shadow: var(--shadow);
+}
+
+#menu > ul{
+    float: right;
+    width: 730px;
+    margin-bottom: 15px;
+}
+
+#menu > ul::after{
+    content: "";
+    display: block;
+    clear: both;
+}
+
+#menu li{
+    float: left;
+    position: relative;   
+}
+
+#menu li:hover{
+    background: var(--pink-light);
+}
+
+#menu a{
+    display: block;
+    padding: 10px 20px;
+    line-height: 25px;                      
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#menu ul ul{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+
+#menu ul ul li{
+    float: none;
+}
+
+#menu li:hover > ul{
+    display: block;
+}
+
+#kiri{
+    float: left;
+    width: 250px;
+    margin-bottom: 15px;
+    background: white;
+    border-top-left-radius: 5px;
+    box-shadow: var(--shadow);
+}
+
+.profil{
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#kiri ul{
+    width: 200px;
+    margin: 0 0 20px 20px;
+    padding: 0;
+    list-style: none;
+}
+
+#kiri h2{
+    margin: 0 0 5px;
+    padding: 0 10px;
+    height: 45px;
+    line-height: 45px;
+    font-size: 20px;
+    color: white;
+    background: var(--pink);
+}
+
+#kiri a{
+    display: block;
+    padding: 3px 10px;
+    color: black;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--pink-light);
+}
+
+#kiri a:hover{
+    color: white;
+    background: var(--pink);
+}
+
+#kiri img{
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#konten{
+    float: right;
+    width: 690px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.posttitle{
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--pink);
+}
+
+.post{
+    margin: 0 20px;
+    text-align: justify;
+}
+
+b a{
+    color: var(--pink-light);
+    text-decoration: none;
+}
+
+.post:has(> img){
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   
+    gap: 10px;
+}
+
+.post img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;                     
+    object-fit: cover;                      
+    object-position: center top;             
+}
+
+#footer{
+    clear: both;
+    width: 1000px;
+    height: 140px;
+    margin-top: 20px;
+    padding-top: 20px;
+    text-align: center;
+    color: white;
+    background: var(--pink);
+    border-top-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+}

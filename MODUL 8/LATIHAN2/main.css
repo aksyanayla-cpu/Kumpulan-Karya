@@ -1,0 +1,191 @@
+:root {
+  --pink: #ffc2da;
+  --pink-muda: #ffe9f1;
+  --ungu: #ffd6e7;
+  --ungu-muda: #fff0f6;
+  --ungu-pucat: #fff8fb;
+  --teks: #7a3b57;
+  --aksen: #e0709f;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, #ffdbe9, #ffeef5);
+  background-repeat: no-repeat;
+  color: var(--teks);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ====== Header ====== */
+.bar {
+  background: linear-gradient(180deg, var(--pink), var(--ungu-muda));
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(255, 150, 190, 0.3);
+  color: var(--teks);
+  padding: 14px 22px;
+}
+
+.bar > div {
+  min-width: 0;
+}
+
+.garis {
+  background: rgba(122, 59, 87, 0.35);
+  height: 28px;
+  width: 1px;
+}
+
+/* ====== Panel (Testimoni, Kritik, Saran) ====== */
+.panel-kartu {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(255, 150, 190, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-judul {
+  align-items: center;
+  background: linear-gradient(180deg, var(--pink), var(--ungu-muda));
+  color: var(--teks);
+  display: flex;
+  font-size: 1.3rem;
+  gap: 12px;
+  padding: 14px 22px;
+}
+
+.panel-judul h2 {
+  flex: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.panel-judul .titik {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  opacity: 0.7;
+}
+
+.panel-isi {
+  background: var(--ungu-pucat);
+  flex: 1;
+  padding: 18px;
+}
+
+/* ====== Isi (gelembung) ====== */
+.gelembung {
+  background: linear-gradient(180deg, var(--pink-muda), var(--ungu-pucat));
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+}
+
+.gelembung:last-child {
+  margin-bottom: 0;
+}
+
+.gelembung p {
+  margin: 0 0 6px;
+}
+
+.gelembung small {
+  color: var(--aksen);
+  font-style: italic;
+}
+
+.ikon-besar {
+  color: var(--aksen);
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* ====== Footer ====== */
+.page-footer {
+  background: linear-gradient(180deg, var(--pink), var(--ungu-muda));
+  color: var(--teks);
+  font-size: 0.9rem;
+  margin-top: auto;
+  padding: 50px 0 10px;
+}
+
+.page-footer h6 {
+  color: #6a2f4a;
+  margin-bottom: 12px;
+}
+
+.footer-copyright {
+  color: rgba(122, 59, 87, 0.85);
+  padding: 30px 0 20px;
+}
+
+/* ====== Responsif ====== */
+.gelembung p,
+.page-footer p {
+  overflow-wrap: anywhere;
+}
+
+/* Tablet ke bawah */
+@media (max-width: 767.98px) {
+  .page-footer {
+    padding-top: 36px;
+  }
+}
+
+/* HP */
+@media (max-width: 575.98px) {
+  .bar {
+    border-radius: 14px;
+    font-size: 0.85rem;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .bar .bi {
+    font-size: 1.3rem !important;
+  }
+
+  .garis {
+    height: 22px;
+  }
+
+  .panel-kartu {
+    border-radius: 18px;
+  }
+
+  .panel-judul {
+    font-size: 1.1rem;
+    padding: 12px 16px;
+  }
+
+  .panel-judul h2 {
+    font-size: 1rem;
+  }
+
+  .panel-isi {
+    padding: 12px;
+  }
+
+  .gelembung {
+    font-size: 0.92rem;
+    padding: 12px 14px;
+  }
+
+  .ikon-besar {
+    font-size: 1.6rem;
+  }
+
+  .page-footer {
+    padding-top: 28px;
+    text-align: center;
+  }
+}

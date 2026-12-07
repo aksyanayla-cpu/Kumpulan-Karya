@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Kalkulator</title></head>
+<body>
+  <h2>Kalkulator Sederhana</h2>
+  <input type="number" id="a" placeholder="Angka 1">
+  <input type="number" id="b" placeholder="Angka 2"><br><br>
+  <button onclick="hitung('+')">Jumlah</button>
+  <button onclick="hitung('-')">Kurang</button>
+  <button onclick="hitung('*')">Kali</button>
+  <button onclick="hitung('/')">Bagi</button>
+  <h3>Hasil: <span id="hasil">-</span></h3>
+
+  <script>
+    function hitung(op) {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      let r;
+      if (isNaN(a) || isNaN(b)) { r = 'Isi kedua angka dulu'; }
+      else if (op === '+') r = a + b;
+      else if (op === '-') r = a - b;
+      else if (op === '*') r = a * b;
+      else if (op === '/') r = (b === 0) ? 'Tidak bisa dibagi 0' : a / b;
+      document.getElementById('hasil').innerHTML = r;
+    }
+  </script>
+</body>
+</html>
